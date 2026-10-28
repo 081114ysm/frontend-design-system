@@ -1,0 +1,262 @@
+<style id="uds-reference-tokens"></style>
+<style>
+  #uds-preview { width: 100%; position: relative; font-family: var(--ds-font-body); color: var(--ds-color-text-primary); }
+  #uds-preview [hidden] { display: none !important; }
+  #uds-preview .uds-comparison { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 12px; font-size: 14px; }
+  #uds-preview .uds-comparison-label { color: var(--ds-color-text-secondary); margin-right: 8px; }
+  #uds-preview .uds-layout-button { min-height: 40px; padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ds-color-text-secondary); font: inherit; }
+  #uds-preview .uds-layout-button[aria-pressed="true"] { border-bottom-color: var(--ds-color-action-primary); color: var(--ds-color-text-primary); }
+  #uds-preview .uds-product { --ds-preview-row-space: 18px; background: var(--ds-color-surface-default); color: var(--ds-color-text-primary); font: 16px/1.6 var(--ds-font-body); padding: 0 32px 28px; box-sizing: border-box; word-break: keep-all; overflow-wrap: anywhere; }
+  #uds-preview .uds-product *, #uds-preview .uds-product *::before, #uds-preview .uds-product *::after { box-sizing: border-box; }
+  #uds-preview .uds-chrome { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--ds-color-border-subtle); }
+  #uds-preview .uds-wordmark { font-size: 18px; font-weight: 650; letter-spacing: -0.7px; }
+  #uds-preview .uds-project { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm); }
+  #uds-preview .uds-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 28px 0 24px; }
+  #uds-preview .uds-eyebrow { font-size: var(--ds-text-body-sm); color: var(--ds-color-text-secondary); margin: 0 0 6px; }
+  #uds-preview .uds-product h2 { margin: 0; font-size: var(--ds-text-title); font-weight: 650; letter-spacing: -0.8px; line-height: var(--ds-leading-title); }
+  #uds-preview .uds-count { margin-left: 8px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm); font-weight: 400; font-variant-numeric: tabular-nums; }
+  #uds-preview .uds-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 14px; font: inherit; font-size: var(--ds-text-body-sm); font-weight: 600; border: 1px solid transparent; border-radius: var(--ds-radius-control); background: var(--ds-color-action-primary); color: var(--ds-color-action-on-primary); overflow-wrap: anywhere; transition: background var(--ds-duration-fast) var(--ds-ease-standard); }
+  #uds-preview .uds-button:hover { background: var(--ds-color-action-primary-hover); }
+  #uds-preview .uds-button:focus-visible, #uds-preview .uds-input:focus-visible, #uds-preview .uds-filter:focus-visible, #uds-preview .uds-layout-button:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 3px; }
+  #uds-preview .uds-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ds-color-border-subtle); padding-bottom: 16px; }
+  #uds-preview .uds-filters { display: flex; flex-wrap: wrap; gap: 4px; }
+  #uds-preview .uds-filter { font: inherit; font-size: var(--ds-text-body-sm); min-height: 36px; padding: 6px 12px; border: 1px solid transparent; border-radius: var(--ds-radius-control); background: transparent; color: var(--ds-color-text-secondary); }
+  #uds-preview .uds-filter:hover { background: var(--ds-color-surface-hover); }
+  #uds-preview .uds-filter[aria-pressed="true"] { background: var(--ds-color-selected-bg); color: var(--ds-color-selected-text); }
+  #uds-preview .uds-status { font-size: var(--ds-text-body-sm); color: var(--ds-color-text-secondary); }
+  #uds-preview .uds-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 4px 0 0; }
+  #uds-preview .uds-table th { font-size: var(--ds-text-body-sm); font-weight: 500; color: var(--ds-color-text-secondary); text-align: left; padding: 14px 0; }
+  #uds-preview .uds-table th:last-child, #uds-preview .uds-table td:last-child { padding-left: 16px; }
+  #uds-preview .uds-table td { padding: var(--ds-preview-row-space, 18px) 0; border-top: 1px solid var(--ds-color-border-subtle); vertical-align: top; }
+  #uds-preview .uds-task-title { display: block; }
+  #uds-preview .uds-done-title { text-decoration: line-through; color: var(--ds-color-text-secondary); }
+  #uds-preview .uds-task-meta { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm); margin-top: 6px; }
+  #uds-preview .uds-task-state { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+  #uds-preview .uds-badge { font-size: var(--ds-text-body-sm); color: var(--ds-color-text-secondary); }
+  #uds-preview .uds-badge[data-done="true"] { color: var(--ds-color-success-text); }
+  #uds-preview .uds-completion { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 7px 10px; border: 1px solid var(--ds-color-border-control); border-radius: var(--ds-radius-control); background: var(--ds-color-surface-default); color: var(--ds-color-text-primary); font-size: var(--ds-text-body-sm); white-space: nowrap; }
+  #uds-preview .uds-completion:hover { background: var(--ds-color-surface-hover); }
+  #uds-preview .uds-completion[data-checked="true"] { background: var(--ds-color-selected-bg); color: var(--ds-color-selected-text); }
+  #uds-preview .uds-completion:has(input:focus-visible) { outline: 2px solid var(--ds-color-focus); outline-offset: 3px; }
+  #uds-preview .uds-hidden-control, #uds-preview .uds-caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #uds-preview .uds-empty { padding: 36px 0; color: var(--ds-color-text-secondary); }
+  #uds-preview .uds-add-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; padding: 20px 0; border-bottom: 1px solid var(--ds-color-border-subtle); }
+  #uds-preview .uds-field-label { display: flex; flex-direction: column; gap: 8px; font-size: var(--ds-text-body-sm); }
+  #uds-preview .uds-field { min-width: 0; }
+  #uds-preview .uds-error { margin: 8px 0 0; font-size: var(--ds-text-body-sm); color: var(--ds-color-danger-text); }
+  #uds-preview .uds-input { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--ds-color-border-control); border-radius: var(--ds-radius-control); background: var(--ds-color-surface-default); color: var(--ds-color-text-primary); font: inherit; font-size: 16px; }
+  #uds-preview .uds-input::placeholder { color: var(--ds-color-text-secondary); }
+  #uds-preview .uds-list { list-style: none; padding: 0; margin: 0; }
+  #uds-preview .uds-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding: calc(var(--ds-preview-row-space, 18px) + 8px) 0; border-bottom: 1px solid var(--ds-color-border-subtle); align-items: start; }
+  #uds-preview .uds-entry .uds-task-title { font-size: 18px; line-height: 1.55; }
+  #uds-preview .uds-product[data-layout="reading"] { padding-inline: 48px; }
+  #uds-preview .uds-product[data-layout="reading"] .uds-head { padding-top: 36px; padding-bottom: 28px; }
+  #uds-preview .uds-product[data-layout="reading"] h2 { font-size: var(--ds-text-display); letter-spacing: -1.2px; }
+  #uds-preview .uds-product[data-layout="reading"] .uds-chrome { border-bottom: 0; }
+  #uds-preview .uds-live { min-height: 22px; margin: 16px 0 0; color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-sm); }
+  @media (max-width: 540px) {
+    #uds-preview .uds-product, #uds-preview .uds-product[data-layout="reading"] { padding: 0 16px 24px; }
+    #uds-preview .uds-head { align-items: flex-start; flex-wrap: wrap; }
+    #uds-preview .uds-toolbar { align-items: flex-start; flex-direction: column; }
+    #uds-preview .uds-table th:last-child, #uds-preview .uds-table td:last-child { padding-left: 12px; }
+    #uds-preview .uds-task-state { align-items: flex-end; flex-direction: column; }
+    #uds-preview .uds-entry { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    #uds-preview .uds-entry .uds-task-state { flex-direction: row; align-items: center; justify-content: flex-start; }
+    #uds-preview .uds-add-form { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (pointer: coarse) {
+    #uds-preview .uds-button, #uds-preview .uds-filter, #uds-preview .uds-completion, #uds-preview .uds-layout-button { min-height: 44px; }
+  }
+  @media (forced-colors: active) {
+    #uds-preview .uds-completion[data-checked="true"] { border-width: 2px; }
+  }
+</style>
+<div id="uds-preview" data-ds-root data-theme="host" data-brand="ink" aria-label="아이콘 없는 통합 디자인 시스템 설계안">
+  <div class="uds-comparison" role="group" aria-label="화면 구성">
+    <span class="uds-comparison-label">화면 구성</span>
+    <button type="button" class="uds-layout-button cursor-interaction" data-layout-choice="work" aria-pressed="true" aria-controls="uds-work-scene">작업 중심</button>
+    <button type="button" class="uds-layout-button cursor-interaction" data-layout-choice="reading" aria-pressed="false" aria-controls="uds-reading-scene">읽기 중심</button>
+  </div>
+  <section id="uds-work-scene" data-scene="work" aria-label="작업 중심 목록">
+    <div class="uds-product" data-ds-root data-theme="host" data-brand="ink" data-layout="work">
+      <header class="uds-chrome"><span class="uds-wordmark">기록실</span><span class="uds-project">예시 프로젝트</span></header>
+      <div class="uds-head">
+        <div><p class="uds-eyebrow">프론트엔드 · 공통 UI 정리</p><h2>이번 주 작업<span class="uds-count" data-count></span></h2></div>
+        <button type="button" class="uds-button cursor-interaction" data-add-toggle aria-expanded="false" aria-controls="uds-work-form">작업 추가</button>
+      </div>
+      <div class="uds-toolbar"><div class="uds-filters" role="group" aria-label="작업 상태 필터">
+        <button type="button" class="uds-filter cursor-interaction" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="uds-filter cursor-interaction" data-filter="open" aria-pressed="false">할 일</button>
+        <button type="button" class="uds-filter cursor-interaction" data-filter="done" aria-pressed="false">완료</button>
+      </div><span class="uds-status" data-progress></span></div>
+      <form id="uds-work-form" class="uds-add-form" novalidate hidden>
+        <div class="uds-field"><label class="uds-field-label" for="uds-work-title">작업 제목<input id="uds-work-title" class="uds-input" name="title" required maxlength="120" autocomplete="off" placeholder="예: 입력 오류 안내 문구 정리"></label><p id="uds-work-error" class="uds-error" role="alert" data-error hidden></p></div>
+        <button type="button" class="uds-button cursor-interaction" data-add-submit>추가</button>
+      </form>
+      <table class="uds-table"><caption class="uds-caption">예시 프로젝트 작업 목록</caption><colgroup><col style="width:64%"><col style="width:36%"></colgroup><thead><tr><th scope="col">작업</th><th scope="col">상태와 선택</th></tr></thead><tbody data-task-list></tbody></table>
+      <p class="uds-empty" data-empty hidden>조건에 맞는 작업이 없어요.</p><p class="uds-live" role="status" aria-live="polite" data-live></p>
+    </div>
+  </section>
+  <section id="uds-reading-scene" data-scene="reading" aria-label="읽기 중심 목록" hidden>
+    <div class="uds-product" data-ds-root data-theme="host" data-brand="ink" data-layout="reading">
+      <header class="uds-chrome"><span class="uds-wordmark">기록실</span><span class="uds-project">예시 프로젝트</span></header>
+      <div class="uds-head">
+        <div><p class="uds-eyebrow">프론트엔드 · 공통 UI 정리</p><h2>이번 주 작업<span class="uds-count" data-count></span></h2></div>
+        <button type="button" class="uds-button cursor-interaction" data-add-toggle aria-expanded="false" aria-controls="uds-reading-form">작업 추가</button>
+      </div>
+      <div class="uds-toolbar"><div class="uds-filters" role="group" aria-label="작업 상태 필터">
+        <button type="button" class="uds-filter cursor-interaction" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="uds-filter cursor-interaction" data-filter="open" aria-pressed="false">할 일</button>
+        <button type="button" class="uds-filter cursor-interaction" data-filter="done" aria-pressed="false">완료</button>
+      </div><span class="uds-status" data-progress></span></div>
+      <form id="uds-reading-form" class="uds-add-form" novalidate hidden>
+        <div class="uds-field"><label class="uds-field-label" for="uds-reading-title">작업 제목<input id="uds-reading-title" class="uds-input" name="title" required maxlength="120" autocomplete="off" placeholder="예: 입력 오류 안내 문구 정리"></label><p id="uds-reading-error" class="uds-error" role="alert" data-error hidden></p></div>
+        <button type="button" class="uds-button cursor-interaction" data-add-submit>추가</button>
+      </form>
+      <ul class="uds-list" data-task-list></ul>
+      <p class="uds-empty" data-empty hidden>조건에 맞는 작업이 없어요.</p><p class="uds-live" role="status" aria-live="polite" data-live></p>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('uds-preview');
+  const scenes = [...root.querySelectorAll('.uds-product')];
+  const state = { brand: 'ink', mode: 'host', density: 'comfortable', filter: 'all', layout: 'work' };
+  let tasks = [
+    { id: 'labels', title: '회원가입 입력 오류와 안내 문구 정리', category: '입력', done: false },
+    { id: 'tokens', title: '브랜드와 상태 색상 토큰의 역할 분리', category: '토큰', done: false },
+    { id: 'keyboard', title: '대화상자 닫은 뒤 키보드 초점 확인', category: '접근성', done: false },
+    { id: 'long-title', title: '모바일에서 긴 한국어 작업 제목이 두 줄 이상일 때 배치 확인', category: '레이아웃', done: false },
+    { id: 'docs', title: '버튼의 크기와 사용 조건 문서화', category: '문서', done: true }
+  ];
+  const isChoice = (value, choices) => choices.includes(value);
+  const restore = (snapshot) => {
+    const saved = snapshot?.modelContent;
+    if (!isChoice(saved?.designSystem, ['draft-v1', 'draft-v2-text'])) return;
+    if (isChoice(saved.brand, ['ink', 'forest'])) state.brand = saved.brand;
+    if (isChoice(saved.mode, ['host', 'light', 'dark'])) state.mode = saved.mode;
+    if (isChoice(saved.density, ['comfortable', 'compact'])) state.density = saved.density;
+    if (isChoice(saved.layout, ['work', 'reading'])) state.layout = saved.layout;
+    const detail = snapshot?.privateContent;
+    if (isChoice(detail?.filter, ['all', 'open', 'done'])) state.filter = detail.filter;
+    if (Array.isArray(detail?.tasks) && detail.tasks.length <= 15 && detail.tasks.every((task) => typeof task.id === 'string' && /^[a-z0-9-]+$/.test(task.id) && typeof task.title === 'string' && task.title.length <= 120 && typeof task.category === 'string' && task.category.length <= 20 && typeof task.done === 'boolean') && new Set(detail.tasks.map((task) => task.id)).size === detail.tasks.length && JSON.stringify(detail.tasks) !== JSON.stringify(tasks)) tasks = detail.tasks;
+  };
+  const persist = () => {
+    if (typeof window.openai?.setWidgetState !== 'function') return;
+    window.openai.setWidgetState({ modelContent: { designSystem: 'draft-v2-text', brand: state.brand, mode: state.mode, density: state.density, layout: state.layout }, privateContent: { filter: state.filter, tasks } }).catch(() => {});
+  };
+  const element = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const announce = (message) => scenes.forEach((scene) => { scene.querySelector('[data-live]').textContent = message; });
+  const completion = (task, prefix) => {
+    const label = element('label', 'uds-completion cursor-interaction');
+    label.dataset.checked = String(task.done);
+    const input = document.createElement('input');
+    input.type = 'checkbox'; input.id = `${prefix}-${task.id}`; input.className = 'uds-hidden-control'; input.checked = task.done;
+    input.setAttribute('aria-label', `${task.title} 완료 표시`);
+    input.addEventListener('change', () => {
+      task.done = input.checked;
+      const id = input.id;
+      render();
+      const replacement = document.getElementById(id);
+      if (replacement) replacement.focus();
+      else scenes.find((scene) => scene.dataset.layout === prefix)?.querySelector(`[data-filter="${state.filter}"]`)?.focus();
+      announce(task.done ? '작업을 완료했어요.' : '작업을 할 일로 옮겼어요.'); persist();
+    });
+    label.append(input, element('span', '', '완료 표시'));
+    return label;
+  };
+  const taskBody = (task) => {
+    const body = element('div');
+    body.append(element('span', task.done ? 'uds-task-title uds-done-title' : 'uds-task-title', task.title), element('div', 'uds-task-meta', task.category));
+    return body;
+  };
+  const taskState = (task, prefix) => {
+    const body = element('div', 'uds-task-state');
+    const badge = element('span', 'uds-badge', task.done ? '완료' : '할 일'); badge.dataset.done = String(task.done);
+    body.append(badge, completion(task, prefix)); return body;
+  };
+  const equalizeStages = () => {
+    const width = root.clientWidth;
+    if (!width) return;
+    let height = 0;
+    scenes.forEach((scene) => {
+      const measurement = scene.cloneNode(true); measurement.inert = true; measurement.setAttribute('aria-hidden', 'true');
+      measurement.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+      Object.assign(measurement.style, { position: 'absolute', visibility: 'hidden', pointerEvents: 'none', width: `${width}px`, minHeight: '0', top: '0', left: '0' });
+      root.append(measurement); height = Math.max(height, measurement.getBoundingClientRect().height); measurement.remove();
+    });
+    scenes.forEach((scene) => { scene.style.minHeight = `${Math.ceil(height)}px`; });
+  };
+  const render = () => {
+    root.dataset.brand = state.brand; root.dataset.theme = state.mode;
+    root.querySelectorAll('[data-layout-choice]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.layoutChoice === state.layout)));
+    root.querySelectorAll('[data-scene]').forEach((section) => { section.hidden = section.dataset.scene !== state.layout; });
+    const visible = tasks.filter((task) => state.filter === 'all' || (state.filter === 'done' ? task.done : !task.done));
+    scenes.forEach((scene) => {
+      scene.dataset.brand = state.brand; scene.dataset.theme = state.mode;
+      scene.style.setProperty('--ds-preview-row-space', state.density === 'compact' ? '12px' : '18px');
+      scene.querySelector('[data-count]').textContent = `총 ${tasks.length}개`;
+      scene.querySelector('[data-progress]').textContent = `${tasks.filter((task) => task.done).length}개 완료 · ${tasks.filter((task) => !task.done).length}개 남음`;
+      scene.querySelectorAll('[data-filter]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === state.filter)));
+      scene.querySelector('[data-empty]').hidden = visible.length > 0;
+      const list = scene.querySelector('[data-task-list]'); list.replaceChildren();
+      visible.forEach((task) => {
+        if (scene.dataset.layout === 'work') {
+          const row = element('tr'); const title = element('td'); title.append(taskBody(task)); const status = element('td'); status.append(taskState(task, 'work'));
+          row.append(title, status); list.append(row);
+        } else {
+          const row = element('li', 'uds-entry'); row.append(taskBody(task), taskState(task, 'reading')); list.append(row);
+        }
+      });
+    });
+    equalizeStages();
+  };
+  root.querySelectorAll('[data-layout-choice]').forEach((button) => button.addEventListener('click', () => { state.layout = button.dataset.layoutChoice; render(); persist(); }));
+  scenes.forEach((scene) => {
+    scene.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => { state.filter = button.dataset.filter; render(); announce(`${button.textContent} 작업을 표시했어요.`); persist(); }));
+    const toggle = scene.querySelector('[data-add-toggle]'); const form = scene.querySelector('form'); const input = form.querySelector('input'); const error = form.querySelector('[data-error]');
+    toggle.addEventListener('click', () => { form.hidden = !form.hidden; toggle.setAttribute('aria-expanded', String(!form.hidden)); equalizeStages(); if (!form.hidden) input.focus(); });
+    input.addEventListener('input', () => { error.hidden = true; error.textContent = ''; input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); });
+    const addTask = () => {
+      const title = input.value.trim();
+      if (!title || title.length > 120) { error.textContent = !title ? '작업 제목을 입력해 주세요.' : '작업 제목은 120자 이내로 입력해 주세요.'; error.hidden = false; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', error.id); equalizeStages(); input.focus(); return; }
+      if (tasks.length >= 15) { announce('예시 작업은 15개까지 추가할 수 있어요.'); return; }
+      tasks.push({ id: `task-${Date.now()}-${tasks.length}`, title, category: '추가', done: false }); state.filter = 'all';
+      form.reset(); form.hidden = true; toggle.setAttribute('aria-expanded', 'false'); render(); toggle.focus(); announce('작업을 추가했어요.'); persist();
+    };
+    form.querySelector('[data-add-submit]').addEventListener('click', addTask);
+    input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); addTask(); } });
+    form.addEventListener('submit', (event) => { event.preventDefault(); addTask(); });
+  });
+  restore(window.openai?.widgetState); render();
+  let previousWidth = 0;
+  const resize = new ResizeObserver(() => { const width = root.clientWidth; if (width !== previousWidth) { previousWidth = width; equalizeStages(); } });
+  resize.observe(root); window.addEventListener('pagehide', () => resize.disconnect(), { once: true });
+  window.addEventListener('openai:set_globals', (event) => {
+    if (!event.detail?.globals?.widgetState) return;
+    const previous = JSON.stringify({ state, tasks });
+    const focused = document.activeElement;
+    const focusedId = root.contains(focused) ? focused.id : '';
+    restore(event.detail.globals.widgetState);
+    if (previous === JSON.stringify({ state, tasks })) return;
+    render();
+    if (focusedId) {
+      const replacement = document.getElementById(focusedId);
+      if (replacement?.getClientRects().length) replacement.focus();
+      else root.querySelector(`[data-layout-choice="${state.layout}"]`).focus();
+    }
+  });
+  if (globalThis.Tweak) {
+    const tweak = new Tweak({ container: root, onChange: () => { render(); persist(); } });
+    tweak.addSelect(state, 'brand', { label: '임시 브랜드', options: [{ label: '잉크', value: 'ink' }, { label: '포레스트', value: 'forest' }], reference: 'ds.brand' });
+    tweak.addSelect(state, 'mode', { label: '명암', options: [{ label: '앱 설정 따름', value: 'host' }, { label: '라이트', value: 'light' }, { label: '다크', value: 'dark' }], reference: 'ds.theme' });
+    tweak.addSelect(state, 'density', { label: '행 간격 비교', options: [{ label: '기본', value: 'comfortable' }, { label: '촘촘하게', value: 'compact' }], reference: 'ds.previewDensity' });
+  }
+})();
+</script>

@@ -1,0 +1,211 @@
+/*
+ * 설계 확인용 토큰 참조 구현 — React 라이브러리의 완성을 의미하지 않는다.
+ * 테마 루트: data-ds-root, data-theme="light|dark|system", data-brand="ink|forest".
+ * theme 미지정 시 light, brand 미지정 시 ink. 서로 다른 축은 같은 루트에서 지정한다.
+ * 원시 값과 테마 역할 매핑은 같은 파일에서 관리한다.
+ */
+:where(:root, [data-ds-root]) {
+  --ds-p-white: #ffffff;
+  --ds-p-gray-25: #f7f8fa;
+  --ds-p-gray-75: #eef0f3;
+  --ds-p-gray-150: #e4e7eb;
+  --ds-p-gray-250: #d7dce2;
+  --ds-p-gray-450: #7c8795;
+  --ds-p-gray-550: #6c737e;
+  --ds-p-gray-650: #535c68;
+  --ds-p-gray-900: #20242a;
+  --ds-p-dark-950: #15181d;
+  --ds-p-dark-900: #1d2229;
+  --ds-p-dark-800: #272e37;
+  --ds-p-dark-750: #323b47;
+  --ds-p-dark-700: #39434f;
+  --ds-p-dark-450: #8492a3;
+  --ds-p-dark-250: #b3bcc8;
+  --ds-p-dark-50: #f1f3f5;
+  --ds-p-ink-700: #253b52;
+  --ds-p-ink-800: #1a2b3d;
+  --ds-p-ink-200: #b4cce4;
+  --ds-p-ink-100: #c8dcf0;
+  --ds-p-forest-700: #246247;
+  --ds-p-forest-800: #194b35;
+  --ds-p-forest-200: #a6d8bb;
+  --ds-p-forest-100: #c1e7d1;
+  --ds-p-danger-700: #a32d36;
+  --ds-p-danger-800: #84232b;
+  --ds-p-danger-200: #ffb6ba;
+  --ds-p-danger-100: #ffd0d3;
+
+  --ds-theme-canvas: var(--ds-p-gray-25);
+  --ds-theme-surface: var(--ds-p-white);
+  --ds-theme-muted: var(--ds-p-gray-75);
+  --ds-theme-hover: var(--ds-p-gray-150);
+  --ds-theme-text: var(--ds-p-gray-900);
+  --ds-theme-text-secondary: var(--ds-p-gray-650);
+  --ds-theme-text-disabled: var(--ds-p-gray-550);
+  --ds-theme-border: var(--ds-p-gray-250);
+  --ds-theme-border-control: var(--ds-p-gray-450);
+  --ds-theme-action: var(--ds-brand-action-light);
+  --ds-theme-action-hover: var(--ds-brand-action-hover-light);
+  --ds-theme-on-action: var(--ds-brand-on-action-light);
+  --ds-theme-selected-bg: var(--ds-brand-selected-light);
+  --ds-theme-selected-text: var(--ds-brand-action-light);
+  --ds-theme-danger-action: var(--ds-p-danger-700);
+  --ds-theme-danger-hover: var(--ds-p-danger-800);
+  --ds-theme-on-danger: var(--ds-p-white);
+  --ds-theme-success-bg: #e9f3ed;
+  --ds-theme-success-text: #246247;
+  --ds-theme-warning-bg: #fff4d6;
+  --ds-theme-warning-text: #805400;
+  --ds-theme-danger-bg: #fcecee;
+  --ds-theme-danger-text: #a32d36;
+  --ds-theme-info-bg: #edf2fc;
+  --ds-theme-info-text: #315faa;
+
+  --ds-brand-action-light: var(--ds-p-ink-700);
+  --ds-brand-action-hover-light: var(--ds-p-ink-800);
+  --ds-brand-on-action-light: var(--ds-p-white);
+  --ds-brand-selected-light: #e8eef5;
+  --ds-brand-action-dark: var(--ds-p-ink-200);
+  --ds-brand-action-hover-dark: var(--ds-p-ink-100);
+  --ds-brand-on-action-dark: #162333;
+  --ds-brand-selected-dark: #26384d;
+
+  --ds-color-surface-canvas: var(--ds-theme-canvas);
+  --ds-color-surface-default: var(--ds-theme-surface);
+  --ds-color-surface-muted: var(--ds-theme-muted);
+  --ds-color-surface-hover: var(--ds-theme-hover);
+  --ds-color-text-primary: var(--ds-theme-text);
+  --ds-color-text-secondary: var(--ds-theme-text-secondary);
+  --ds-color-text-disabled: var(--ds-theme-text-disabled);
+  --ds-color-border-subtle: var(--ds-theme-border);
+  --ds-color-border-control: var(--ds-theme-border-control);
+  --ds-color-action-primary: var(--ds-theme-action);
+  --ds-color-action-primary-hover: var(--ds-theme-action-hover);
+  --ds-color-action-on-primary: var(--ds-theme-on-action);
+  --ds-color-selected-bg: var(--ds-theme-selected-bg);
+  --ds-color-selected-text: var(--ds-theme-selected-text);
+  --ds-color-focus: var(--ds-theme-action);
+  --ds-color-action-danger: var(--ds-theme-danger-action);
+  --ds-color-action-danger-hover: var(--ds-theme-danger-hover);
+  --ds-color-action-on-danger: var(--ds-theme-on-danger);
+  --ds-color-success-bg: var(--ds-theme-success-bg);
+  --ds-color-success-text: var(--ds-theme-success-text);
+  --ds-color-warning-bg: var(--ds-theme-warning-bg);
+  --ds-color-warning-text: var(--ds-theme-warning-text);
+  --ds-color-danger-bg: var(--ds-theme-danger-bg);
+  --ds-color-danger-text: var(--ds-theme-danger-text);
+  --ds-color-info-bg: var(--ds-theme-info-bg);
+  --ds-color-info-text: var(--ds-theme-info-text);
+
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-7: 1.75rem;
+  --ds-space-8: 2rem;
+  --ds-space-10: 2.5rem;
+  --ds-space-12: 3rem;
+  --ds-space-16: 4rem;
+  --ds-radius-control: 0.375rem;
+  --ds-radius-surface: 0.625rem;
+  --ds-radius-pill: 9999px;
+  --ds-font-body: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --ds-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ds-text-caption: 0.75rem;
+  --ds-text-body-sm: 0.875rem;
+  --ds-text-body: 1rem;
+  --ds-text-title: 1.5rem;
+  --ds-text-display: 2rem;
+  --ds-leading-body: 1.6;
+  --ds-leading-title: 1.3;
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 180ms;
+  --ds-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ds-z-menu: 100;
+  --ds-z-overlay: 200;
+  --ds-z-dialog: 210;
+  --ds-z-toast: 300;
+  color-scheme: light;
+}
+
+:where([data-ds-root][data-brand="forest"], :root[data-brand="forest"]) {
+  --ds-brand-action-light: var(--ds-p-forest-700);
+  --ds-brand-action-hover-light: var(--ds-p-forest-800);
+  --ds-brand-on-action-light: var(--ds-p-white);
+  --ds-brand-selected-light: #e9f3ed;
+  --ds-brand-action-dark: var(--ds-p-forest-200);
+  --ds-brand-action-hover-dark: var(--ds-p-forest-100);
+  --ds-brand-on-action-dark: #133324;
+  --ds-brand-selected-dark: #20382a;
+  --ds-radius-control: 0.5rem;
+  --ds-radius-surface: 0.75rem;
+}
+
+:where([data-ds-root][data-theme="dark"], :root[data-theme="dark"]) {
+  --ds-theme-canvas: var(--ds-p-dark-950);
+  --ds-theme-surface: var(--ds-p-dark-900);
+  --ds-theme-muted: var(--ds-p-dark-800);
+  --ds-theme-hover: var(--ds-p-dark-750);
+  --ds-theme-text: var(--ds-p-dark-50);
+  --ds-theme-text-secondary: var(--ds-p-dark-250);
+  --ds-theme-text-disabled: var(--ds-p-dark-450);
+  --ds-theme-border: var(--ds-p-dark-700);
+  --ds-theme-border-control: var(--ds-p-dark-450);
+  --ds-theme-action: var(--ds-brand-action-dark);
+  --ds-theme-action-hover: var(--ds-brand-action-hover-dark);
+  --ds-theme-on-action: var(--ds-brand-on-action-dark);
+  --ds-theme-selected-bg: var(--ds-brand-selected-dark);
+  --ds-theme-selected-text: var(--ds-brand-action-dark);
+  --ds-theme-danger-action: var(--ds-p-danger-200);
+  --ds-theme-danger-hover: var(--ds-p-danger-100);
+  --ds-theme-on-danger: #47232a;
+  --ds-theme-success-bg: #20382a;
+  --ds-theme-success-text: #b1dfc2;
+  --ds-theme-warning-bg: #3e321d;
+  --ds-theme-warning-text: #f5d58a;
+  --ds-theme-danger-bg: #47232a;
+  --ds-theme-danger-text: #ffb6ba;
+  --ds-theme-info-bg: #22334d;
+  --ds-theme-info-text: #b9d1ff;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where([data-ds-root][data-theme="system"], :root[data-theme="system"]) {
+    --ds-theme-canvas: var(--ds-p-dark-950);
+    --ds-theme-surface: var(--ds-p-dark-900);
+    --ds-theme-muted: var(--ds-p-dark-800);
+    --ds-theme-hover: var(--ds-p-dark-750);
+    --ds-theme-text: var(--ds-p-dark-50);
+    --ds-theme-text-secondary: var(--ds-p-dark-250);
+    --ds-theme-text-disabled: var(--ds-p-dark-450);
+    --ds-theme-border: var(--ds-p-dark-700);
+    --ds-theme-border-control: var(--ds-p-dark-450);
+    --ds-theme-action: var(--ds-brand-action-dark);
+    --ds-theme-action-hover: var(--ds-brand-action-hover-dark);
+    --ds-theme-on-action: var(--ds-brand-on-action-dark);
+    --ds-theme-selected-bg: var(--ds-brand-selected-dark);
+    --ds-theme-selected-text: var(--ds-brand-action-dark);
+    --ds-theme-danger-action: var(--ds-p-danger-200);
+    --ds-theme-danger-hover: var(--ds-p-danger-100);
+    --ds-theme-on-danger: #47232a;
+    --ds-theme-success-bg: #20382a;
+    --ds-theme-success-text: #b1dfc2;
+    --ds-theme-warning-bg: #3e321d;
+    --ds-theme-warning-text: #f5d58a;
+    --ds-theme-danger-bg: #47232a;
+    --ds-theme-danger-text: #ffb6ba;
+    --ds-theme-info-bg: #22334d;
+    --ds-theme-info-text: #b9d1ff;
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root, [data-ds-root]) {
+    --ds-duration-fast: 0ms;
+    --ds-duration-normal: 0ms;
+  }
+}
